@@ -1,0 +1,80 @@
+name: ShosFruits
+options:
+  bundleIdPrefix: com.voodynn
+  deploymentTarget:
+    iOS: "16.0"
+configs:
+  Debug: debug
+  Release: release
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_PREVIEWS: YES
+targets:
+  ShosFruits:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/ShosFruits
+      - path: Sources/Shared
+    resources:
+      - path: Resources/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.voodynn.shosfruits
+        PRODUCT_NAME: ShosFruits
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: Sources/ShosFruits/ShosFruits.entitlements
+    info:
+      path: Sources/ShosFruits/Info.plist
+      properties:
+        CFBundleDisplayName: ShosFruits
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSPhotoLibraryUsageDescription: "ShosFruits использует доступ к фото для импорта изображений в Wallpaper Studio и Icon Studio."
+        NSPhotoLibraryAddUsageDescription: "ShosFruits сохраняет готовые обои и иконки в вашу библиотеку фото."
+        NSCameraUsageDescription: "ShosFruits использует камеру для сканирования QR-кодов в разделе Advanced Utilities."
+        LSSupportsOpeningDocumentsInPlace: true
+        UIFileSharingEnabled: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    dependencies:
+      - target: ShosFruitsWidgetExtension
+        embed: true
+  ShosFruitsWidgetExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Sources/ShosFruitsWidget
+      - path: Sources/Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.voodynn.shosfruits.widget
+        PRODUCT_NAME: ShosFruitsWidget
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_ENTITLEMENTS: Sources/ShosFruitsWidget/ShosFruitsWidget.entitlements
+    info:
+      path: Sources/ShosFruitsWidget/Info.plist
+      properties:
+        CFBundleDisplayName: ShosFruits Widget
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+schemes:
+  ShosFruits:
+    build:
+      targets:
+        ShosFruits: all
+    run:
+      config: Debug
+    archive:
+      config: Release
