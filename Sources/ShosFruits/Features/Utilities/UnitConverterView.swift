@@ -27,7 +27,7 @@ struct UnitConverterView: View {
                     Text("Температура").tag(UnitCategory.temperature)
                 }
                 .pickerStyle(.segmented)
-                .onChange(of: category) { _, _ in resetUnits() }
+                .onChange(of: category) { _ in resetUnits() }
 
                 TextField("Значение", text: $inputValue)
                     .keyboardType(.decimalPad)

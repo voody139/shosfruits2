@@ -21,8 +21,8 @@ struct HashCalculatorView: View {
                 TextField("Текст", text: $input, axis: .vertical)
                     .textFieldStyle(.roundedBorder)
                     .lineLimit(4...8)
-                    .onChange(of: input) { _, _ in computeFromText() }
-                    .onChange(of: algorithm) { _, _ in computeFromText() }
+                    .onChange(of: input) { _ in computeFromText() }
+                    .onChange(of: algorithm) { _ in computeFromText() }
 
                 Button {
                     isImporterPresented = true

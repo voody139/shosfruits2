@@ -43,7 +43,7 @@ struct RegexTesterView: View {
         .foregroundColor(settingsStore.theme.primaryText)
         .background(settingsStore.theme.background.ignoresSafeArea())
         .navigationTitle("Regex Tester")
-        .onChange(of: pattern) { _, newValue in
+        .onChange(of: pattern) { newValue in
             errorMessage = (try? NSRegularExpression(pattern: newValue)) == nil ? "Некорректное выражение" : nil
         }
     }

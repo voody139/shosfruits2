@@ -27,9 +27,9 @@ struct WidgetStudioView: View {
                 }
                 .padding(16)
                 .liquidGlass(cornerRadius: settingsStore.cornerRadius)
-                .onChange(of: config.theme) { _, _ in WidgetConfigStore.save(config) }
-                .onChange(of: config.use24HourFormat) { _, _ in WidgetConfigStore.save(config) }
-                .onChange(of: config.showDate) { _, _ in WidgetConfigStore.save(config) }
+                .onChange(of: config.theme) { _ in WidgetConfigStore.save(config) }
+                .onChange(of: config.use24HourFormat) { _ in WidgetConfigStore.save(config) }
+                .onChange(of: config.showDate) { _ in WidgetConfigStore.save(config) }
             }
             .padding(20)
         }

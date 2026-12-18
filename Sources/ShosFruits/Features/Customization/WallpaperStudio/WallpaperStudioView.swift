@@ -39,7 +39,7 @@ struct WallpaperStudioView: View {
         }
         .background(settingsStore.theme.background.ignoresSafeArea())
         .navigationTitle("Wallpaper Studio")
-        .onChange(of: selectedItem) { _, newValue in
+        .onChange(of: selectedItem) { newValue in
             Task {
                 if let newValue, let data = try? await newValue.loadTransferable(type: Data.self), let image = UIImage(data: data) {
                     sourceImage = image
